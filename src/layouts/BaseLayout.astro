@@ -1,7 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import { marked } from "marked";
-import { Picture } from "astro-imagetools/components";
+import { Picture } from "astro:assets";
 import BaseHead from "@components/BaseHead.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
@@ -20,6 +20,7 @@ const { title, description, pageClass, thumbnail, og_image } = Astro.props;
 const navigation = await getEntry("config", "navigation");
 const about = await getEntry("config", "about");
 const contact = await getEntry("config", "contact");
+const { data } = await contact;
 ---
 
 <!doctype html>
@@ -44,9 +45,9 @@ const contact = await getEntry("config", "contact");
     }
     <Header
       title={title}
-      menu={navigation.data.main_menu}
-      social={contact.data.social}
-      about={about.data}
+      menu={navigation?.data.main_menu}
+      social={contact?.data.social}
+      about={about?.data}
     />
     <main>
       <slot />
@@ -67,24 +68,21 @@ const contact = await getEntry("config", "contact");
     </Footer>
     <Init client:idle />
 
-    <ContactDialog client:idle contact={contact.data.form}>
+    <ContactDialog client:idle contact={contact?.data.form}>
       {
         contact?.data?.form?.intro && (
-          <div
-            set:html={marked.parse(contact.data.form.intro)}
-            slot="content"
-          />
+          <div set:html={marked.parse(data.form.intro)} slot="content" />
         )
       }
       <Picture
         slot="image"
-        src={contact.data.form.thumbnail}
+        src={data.form.thumbnail}
         alt={`contact`}
         sizes="50vw"
         aspect={4 / 5}
         format={["webp"]}
         fit="cover"
-        layout="fill"
+        fit="fill"
         placeholder="blurred"
         position="attention"
         loading="lazy"

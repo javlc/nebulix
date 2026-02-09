@@ -1,8 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
 import { t } from "@util/translate";
-import { importImage } from "astro-imagetools/api";
+import { getImage } from "astro:assets";
 import ProductPrice from "./ProductPrice.vue";
+import type { ImageMetadata } from "astro";
 const {
   thumbnail,
   slug,
@@ -24,9 +25,20 @@ const {
 } = Astro.props;
 const bas_url = import.meta.env.SHOP_SLUG;
 const productPrice = offer_price > 0 ? offer_price : price;
-const thumb = await importImage(
-  `${thumbnail}?w=120&h=120&ar=1&position=entropy`,
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/*.{jpeg,jpg,png,gif}",
 );
+if (typeof thumbnail === "string" && !images[thumbnail])
+  throw new Error(
+    `"${thumbnail}" does not exist in glob: "/src/assets/*.{jpeg,jpg,png,gif}"`,
+  );
+const thumb = await getImage({
+  // src: `${thumbnail}?w=120&h=120&ar=1&position=entropy`,
+  src: typeof thumbnail === "string" ? images[thumbnail]() : thumbnail,
+  width: 120,
+  height: 120,
+  position: "entropy",
+});
 let customOption = {};
 /* SET ALL PRODUCT OPTIONS */
 if (is_digital) {

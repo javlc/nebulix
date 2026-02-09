@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import { Picture } from "astro-imagetools/components";
+import { Picture } from "astro:assets";
 import ItemFilter from "@components/navigation/ItemFilter.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import Block from "@components/block/Block.astro";
@@ -49,11 +49,9 @@ const hasBlocks = blocks && blocks.length > 0;
         {
           thumbnail && (
             <Picture
-              attributes={{
-                picture: {
-                  class: "sm:h-screen z-0",
-                  style: `opacity: ${style.hero_image_opacity || 0.7} `,
-                },
+              pictureAttributes={{
+                class: "sm:h-screen z-0",
+                style: `opacity: ${style.hero_image_opacity || 0.7} `,
               }}
               src={thumbnail}
               sizes="(max-width: 767px) 100vw, 100vh"
@@ -63,7 +61,7 @@ const hasBlocks = blocks && blocks.length > 0;
               position="entropy"
               loading="eager"
               alt={title}
-              layout="fill"
+              fit="fill"
             />
           )
         }

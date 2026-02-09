@@ -6,41 +6,44 @@ import ImageNav from "@components/navigation/ImageNav.vue";
 import { Icon } from "astro-icon/components";
 import { t } from "@util/translate";
 import { getImageTransitionName } from "@util/helpers";
-import { Picture } from "astro-imagetools/components";
+import { Picture } from "astro:assets";
 import SnipCart from "@components/shop/SnipCartInit.vue";
 import CartButton from "@components/shop/CartButton.vue";
 
 const snipcartKey = import.meta.env.SNIPCART_KEY;
 
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/*.{jpeg,jpg,png,gif}",
+);
+
 export async function getStaticPaths() {
   /* This is a bit hacky, but I want to get routes for all images without using node:fs */
-  const images = await Astro.glob("../../assets/*");
-  /* get all the images */
-  let params = images
-    .filter((img) => ["jpeg", "jpg", "png", "gif"].includes(img.default.format))
-    .flatMap((img) => {
-      const imgParts = img.default.src
-        .split("/assets/")
-        .pop()
-        .split("?")
-        .shift()
-        .replace("/_astro/", "")
-        .split(".");
-      const imageSrc = `/src/assets/${imgParts[0]}.${imgParts.pop()}`;
 
-      return {
-        params: { slug: img.default.src.split("/").pop().split(".")[0] },
-        props: {
-          image: imageSrc,
-        },
-      };
-    });
+  const images = import.meta.glob<{ default: ImageMetadata }>(
+    "/src/assets/*.{jpeg,jpg,png,gif}",
+  );
+  /* get all the images */
+  let params = Object.keys(images).flatMap((img: string) => {
+    const imageSrc = img;
+
+    return {
+      // params: { slug: img.default.src.split("/").pop().split(".")[0] },
+      params: { slug: img.split("/").pop().split(".")[0] },
+      props: {
+        image: imageSrc,
+      },
+    };
+  });
   return params;
 }
 
 const { image } = Astro.props;
 const { slug } = Astro.params;
 const title = toHeaderCase(slug);
+if (!images[image])
+  throw new Error(
+    `"${image}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`,
+  );
 ---
 
 <!doctype html>
@@ -83,14 +86,14 @@ const title = toHeaderCase(slug);
         transition:name={`${getImageTransitionName(image)}`}
       >
         <Picture
-          src={image}
+          src={images[image]()}
           alt={title}
-          attributes={{ img: { class: "max-h-screen " } }}
-          breakpoints={[1000, 1280, 1440, 1536, 1920]}
+          class="max-h-screen"
+          widths={[1000, 1280, 1440, 1536, 1920]}
           sizes="100vw"
           objectFit="contain"
           loading="eager"
-          layout="fill"
+          fit="fill"
         />
       </PanZoom>
     </ImageNav>

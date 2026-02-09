@@ -289,11 +289,16 @@ pubDate: 2023-09-02T17:23:48.000+02:00
 thumbnail: /src/assets/nebulix_page_builder.jpeg
 ---
 
+import { Image } from "astro:assets";
+import embedsImg from "/src/assets/embeds.png";
+
 ## Main content
 
 Each page features a primary MDX content field, serving as the core content area. We've integrated the @remark-embedder/transformer-oembed plugin for seamless embed support. Adding images is also effortlessly accomplished within this content space.
 
-![Cosmic MDX editor](/src/assets/embeds.png)
+{/* ![Cosmic MDX editor](/src/assets/embeds.png) */}
+
+<Image src={embedsImg} alt={"Computer screen embeds with spacial design"} />
 
 ## What are blocks?
 

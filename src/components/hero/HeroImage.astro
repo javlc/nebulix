@@ -1,5 +1,5 @@
 ---
-import { Picture } from "astro-imagetools/components";
+import { Picture } from "astro:assets";
 import Button from "@components/navigation/Button.astro";
 import ItemFilter from "@components/navigation/ItemFilter.astro";
 import FormattedDate from "@components/FormattedDate.astro";
@@ -32,11 +32,9 @@ const { slug } = Astro.params;
     thumbnail && (
       <div class="media parallax h-full w-full">
         <Picture
-          attributes={{
-            picture: {
-              class: "sm:h-screen",
-              style: `opacity: ${style.hero_image_opacity || 0.7}`,
-            },
+          pictureAttributes={{
+            class: "sm:h-screen",
+            style: `opacity: ${style.hero_image_opacity || 0.7}`,
           }}
           src={thumbnail}
           width={1920}
@@ -46,7 +44,7 @@ const { slug } = Astro.params;
           breakpoints={[1000, 1280, 1440, 1536, 1920]}
           sizes="100vw"
           loading="eager"
-          layout="fill"
+          fit="fill"
           position="entropy"
           artDirectives={[
             {

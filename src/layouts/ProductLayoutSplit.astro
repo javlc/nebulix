@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import { Picture } from "astro-imagetools/components";
+import { Picture } from "astro:assets";
 import ProductVariationImageWrap from "@components/shop/ProductVariationImageWrap.vue";
 import Block from "@components/block/Block.astro";
 import { getImageUrl, getImageTransitionName } from "@util/helpers";
@@ -20,7 +20,9 @@ const { slug } = Astro.params;
 const pageTitle = `${title}`;
 
 const isPng = (thumbnail) => {
-  return thumbnail.endsWith(".png");
+  return typeof thumbnail === "string"
+    ? thumbnail.endsWith(".png")
+    : thumbnail.src.endsWith(".png");
 };
 const hasBlocks = blocks && blocks.length > 0;
 ---
@@ -46,11 +48,9 @@ const hasBlocks = blocks && blocks.length > 0;
         {
           thumbnail && (
             <Picture
-              attributes={{
-                picture: {
-                  class:
-                    "row-start-1 col-start-1 z-0 surface-base after:bg-no-repeat after:blur-sm",
-                },
+              pictureAttributes={{
+                class:
+                  "row-start-1 col-start-1 z-0 surface-base after:bg-no-repeat after:blur-sm",
               }}
               src={thumbnail}
               sizes="(max-width: 767px) 100vw, 100vh"
@@ -60,7 +60,7 @@ const hasBlocks = blocks && blocks.length > 0;
               position="attention"
               loading="eager"
               alt={title}
-              layout={isPng(thumbnail) ? "fill" : "fill"}
+              fit={isPng(thumbnail) ? "fill" : "fill"}
               objectFit={isPng(thumbnail) ? "contain" : "cover"}
             />
           )
@@ -70,11 +70,9 @@ const hasBlocks = blocks && blocks.length > 0;
             variation_images.map((image, index) => (
               <ProductVariationImageWrap client:idle id={image.id}>
                 <Picture
-                  attributes={{
-                    picture: {
-                      class:
-                        "sm:h-screen z-0 surface-base h-full after:bg-no-repeat",
-                    },
+                  pictureAttributes={{
+                    class:
+                      "sm:h-screen z-0 surface-base h-full after:bg-no-repeat",
                   }}
                   src={image.thumbnail}
                   sizes="(max-width: 767px) 100vw, 100vh"
@@ -84,7 +82,7 @@ const hasBlocks = blocks && blocks.length > 0;
                   position="attention"
                   loading="eager"
                   alt={image.label || "title"}
-                  layout={isPng(image.thumbnail) ? "fill" : "fill"}
+                  fit={isPng(image.thumbnail) ? "fill" : "fill"}
                   objectFit={isPng(image.thumbnail) ? "contain" : "cover"}
                 />
               </ProductVariationImageWrap>
@@ -102,7 +100,7 @@ const hasBlocks = blocks && blocks.length > 0;
           transition:name={getImageTransitionName(thumbnail)}
         >
           <Picture
-            attributes={{ picture: { class: "z-10" } }}
+            pictureAttributes={{ class: "z-10" }}
             src={thumbnail}
             sizes="120px"
             width={120}
@@ -111,7 +109,7 @@ const hasBlocks = blocks && blocks.length > 0;
             position="attention"
             loading="eager"
             alt={title}
-            layout="fullWidth"
+            layout="full-width"
           />
         </a>
 
@@ -129,7 +127,7 @@ const hasBlocks = blocks && blocks.length > 0;
                 }`}
               >
                 <Picture
-                  attributes={{ picture: { class: "z-10" } }}
+                  pictureAttributes={{ class: "z-10" }}
                   src={image.thumbnail}
                   sizes="120px"
                   width={120}
@@ -138,7 +136,7 @@ const hasBlocks = blocks && blocks.length > 0;
                   position="attention"
                   loading="eager"
                   alt={image.label || "title"}
-                  layout="fullWidth"
+                  layout="full-width"
                 />
               </a>
             ))
