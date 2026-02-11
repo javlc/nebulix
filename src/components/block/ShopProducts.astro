@@ -8,8 +8,7 @@ import Intersecting from "@components/common/Intersecting.vue";
 import { slugify, getGridImageSizes } from "@util/helpers";
 
 const base_url = import.meta.env.SHOP_SLUG;
-const { title, container, template, content, categories, products, count } =
-  Astro.props;
+const { title, container, template, content, categories, products, count } = Astro.props;
 
 let posts = (await getCollection("product")).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),

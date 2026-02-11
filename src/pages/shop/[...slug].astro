@@ -2,7 +2,7 @@
 /* PRODUCT PAGES */
 import type { CollectionEntry } from "astro:content";
 import { getArchiveNav } from "@util/helpers";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import Breadcrumb from "@components/navigation/Breadcrumb.astro";
 import ItemNav from "@components/navigation/ItemNav.astro";
 import ProductLayoutSplit from "@layouts/ProductLayoutSplit.astro";
@@ -25,18 +25,18 @@ export async function getStaticPaths() {
     prev = archiveNav.prev;
 
     return {
-      params: { slug: post.slug },
+      params: { slug: post.id },
       props: {
         ...post,
         data: {
           ...post.data,
           nav: {
             next: {
-              slug: next?.slug,
+              slug: next?.id,
               title: next?.data?.title,
             },
             prev: {
-              slug: prev?.slug,
+              slug: prev?.id,
               title: prev?.data?.title,
             },
             index: index,
@@ -50,13 +50,11 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"product">;
 const base_url = import.meta.env.SHOP_SLUG;
 const post = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 let searchFilters = [`${t("content")}:${base_url}`];
 
 if (post?.data?.category) {
-  const searchCategorys = post.data.category.map(
-    (cat) => `${t("category")}:${cat}`,
-  );
+  const searchCategorys = post.data.category.map((cat) => `${t("category")}:${cat}`);
   searchFilters = [...searchFilters, ...searchCategorys];
 }
 
@@ -78,7 +76,7 @@ const product = {
   shipping: post.data.shipping,
   category: post.data.category,
   guid: post.data.guid,
-  slug: post.slug,
+  slug: post.id,
 };
 let variation_images;
 const variations = post.data.variations

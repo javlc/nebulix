@@ -1,7 +1,7 @@
 ---
 /* MENU PAGES */
 import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import PageLayoutWide from "@layouts/PageLayoutWide.astro";
 import ItemNav from "@components/navigation/ItemNav.astro";
 import MenuList from "@components/menu/MenuList.astro";
@@ -26,11 +26,11 @@ export async function getStaticPaths() {
         ...post.data,
         nav: {
           next: {
-            slug: next?.slug,
+            slug: next?.id,
             title: next?.data?.title,
           },
           prev: {
-            slug: prev?.slug,
+            slug: prev?.id,
             title: prev?.data?.title,
           },
           index: index,
@@ -39,7 +39,7 @@ export async function getStaticPaths() {
     };
 
     return {
-      params: { slug: post.slug },
+      params: { slug: post.id },
       props: {
         ...postcontent,
       },
@@ -49,7 +49,7 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"menu">;
 const base_url = import.meta.env.MENU_SLUG;
 const post = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 const { data } = Astro.props;
 ---
 

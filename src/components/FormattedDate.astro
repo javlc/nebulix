@@ -2,11 +2,12 @@
 interface Props {
   date: Date;
 }
+import { isValidDate } from "@util/helpers";
 import { formatDate } from "@util/toLocale";
 
 const { date } = Astro.props;
 ---
 
-<time datetime={date.toISOString()}>
+<time datetime={isValidDate(date) ? date.toISOString() : new Date(date).toISOString()}>
   {formatDate(date)}
 </time>

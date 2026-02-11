@@ -6,11 +6,11 @@ import ProductPrice from "@components/shop/ProductPrice.astro";
 
 const { content, base_url, animate } = Astro.props;
 
-const animation = `hero_${animate ? content.slug : Math.random()}`;
+const animation = `hero_${animate ? content.id : Math.random()}`;
 ---
 
 <a
-  href={`/${base_url}/${content.slug}/`}
+  href={`/${base_url}/${content.id}/`}
   class="flex-card fade-up group relative z-10 flex max-w-md flex-1 flex-col items-center gap-4 rounded-md text-center"
 >
   <div class="h-40 w-40 shrink-0 grow-0 overflow-hidden rounded-md">

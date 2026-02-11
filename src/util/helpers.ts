@@ -156,3 +156,9 @@ export function getIconName(icon: string | null): string {
   if (!icon) return "right";
   return icon.split("/").pop()!.split(".")[0];
 }
+
+export function isValidDate(value: any) {
+  return (
+    Object.prototype.toString.call(value) === "[object Date]" && !isNaN(value)
+  );
+}

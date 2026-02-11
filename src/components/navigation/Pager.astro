@@ -9,26 +9,22 @@ export interface Props {
 
 const { currentPage, totalPage, url } = Astro.props as Props;
 
-let pageStatuses = Array.from({ length: totalPage }, (v, i) => i + 1).map(
-  (i) => {
-    var item = {
-      pageNumber: i,
-      isActive: currentPage == i,
-      isDisabled: isDisabled(i),
-    };
-    return item;
-  },
-);
+let pageStatuses = Array.from({ length: totalPage }, (v, i) => i + 1).map((i) => {
+  var item = {
+    pageNumber: i,
+    isActive: currentPage == i,
+    isDisabled: isDisabled(i),
+  };
+  return item;
+});
 
 function isDisabled(i) {
   if (Number(totalPage) <= 6) return false;
   if (i <= 2 || i >= Number(totalPage) - 1) return false;
-  if (currentPage == i - 1 || currentPage == i || currentPage == i + 1)
-    return false;
+  if (currentPage == i - 1 || currentPage == i || currentPage == i + 1) return false;
   return true;
 }
-const prevUrl =
-  Number(currentPage) <= 2 ? `/${url}` : `/${url}/${Number(currentPage) - 1}`;
+const prevUrl = Number(currentPage) <= 2 ? `/${url}` : `/${url}/${Number(currentPage) - 1}`;
 ---
 
 <div class="flex items-center justify-end">

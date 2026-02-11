@@ -1,5 +1,9 @@
 /** @type {import("prettier").Config} */
-module.exports = {
+export default {
+  printWidth: 100,
+  singleQuote: false,
+  singleAttributePerLine: false,
+  useTabs: false,
   plugins: ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
   overrides: [
     {
